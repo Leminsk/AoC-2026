@@ -16,11 +16,11 @@ int main() {
 
     for(int i=0; i<1000; ++i) {
         if(ids[i] > first_counter) {
-            third_counter = second_counter; third_id = first_id;
+            third_counter = second_counter; third_id = second_id;
             second_counter = first_counter; second_id = first_id;
             first_counter = ids[i]; first_id = i;
         } else if(ids[i] > second_counter) {
-            third_counter = second_counter; third_id = first_id;
+            third_counter = second_counter; third_id = second_id;
             second_counter = ids[i]; second_id = i;
         } else if(ids[i] > third_counter) {
             third_counter = ids[i]; third_id = i;
