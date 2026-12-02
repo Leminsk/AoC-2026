@@ -24,8 +24,10 @@ int main() {
     char curr_waypoint = 'r';
     uint64_t distance = 0;
     const std::map<int, char, std::greater<int>>* p;
-    for(uint64_t i=0; i<program.size(); ++i) {
-        char c = program[i];
+    while(
+        waypoint_counter['r'] > 0 || waypoint_counter['o'] > 0 || waypoint_counter['y'] > 0 ||
+        waypoint_counter['g'] > 0 || waypoint_counter['b'] > 0 || waypoint_counter['n'] > 0
+    ) {
         switch(curr_waypoint) {
             case 'r': p = &from_r; break;
             case 'o': p = &from_o; break;
