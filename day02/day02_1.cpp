@@ -2,6 +2,7 @@
 #include <fstream>
 #include <string>
 #include <unordered_map>
+#include <chrono>
 
 const std::unordered_map<char, int> from_r = { {'r', 6}, {'o', 1}, {'y', 2}, {'g', 3}, {'b', 4}, {'v', 5} };
 const std::unordered_map<char, int> from_o = { {'r', 5}, {'o', 6}, {'y', 1}, {'g', 2}, {'b', 3}, {'v', 4} };
@@ -16,6 +17,7 @@ int main() {
     std::string program;
     std::getline(infile, program);
 
+    std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
     char curr_waypoint = 'r';
     uint64_t distance = 0;
     for(uint64_t i=0; i<program.size(); ++i) {
@@ -30,6 +32,9 @@ int main() {
         }
         curr_waypoint = c;
     }
+    std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
+    
+    std::cout << "time:"<< std::chrono::duration_cast<std::chrono::microseconds>(end - begin).count() << "[us]\n";
     
     std::cout << "Distance:"<<distance << '\n';
 
