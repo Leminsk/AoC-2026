@@ -1,6 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <chrono>
 
 int main() {
     std::ifstream infile("day01-input.txt");
@@ -10,6 +11,7 @@ int main() {
         ++(ids[ std::stoi(line) ]);
     }
 
+    std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
     int first_counter  = INT32_MAX;  int first_id;
     int second_counter = INT32_MAX;  int second_id;
     int third_counter  = INT32_MAX;  int third_id;
@@ -27,6 +29,10 @@ int main() {
             third_counter = ids[i]; third_id = i;
         }
     }
+
+    std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
+    
+    std::cout << "time:"<< std::chrono::duration_cast<std::chrono::microseconds>(end - begin).count() << "[us]\n";
 
     std::cout << "first_id: " << first_id << " ("<<first_counter<<")\n";
     std::cout << "second_id: " << second_id << " ("<<second_counter<<")\n";
