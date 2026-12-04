@@ -3,14 +3,6 @@
 #include <string>
 #include <map>
 
-const std::map<int, char, std::greater<int>> from_r = { {6, 'r'}, {5, 'v'}, {4, 'b'}, {3, 'g',}, {2, 'y',}, {1, 'o'} };
-const std::map<int, char, std::greater<int>> from_o = { {6, 'o'}, {5, 'r'}, {4, 'v'}, {3, 'b',}, {2, 'g',}, {1, 'y'} };
-const std::map<int, char, std::greater<int>> from_y = { {6, 'y'}, {5, 'o'}, {4, 'r'}, {3, 'v',}, {2, 'b',}, {1, 'g'} };
-const std::map<int, char, std::greater<int>> from_g = { {6, 'g'}, {5, 'y'}, {4, 'o'}, {3, 'r',}, {2, 'v',}, {1, 'b'} };
-const std::map<int, char, std::greater<int>> from_b = { {6, 'b'}, {5, 'g'}, {4, 'y'}, {3, 'o',}, {2, 'r',}, {1, 'v'} };
-const std::map<int, char, std::greater<int>> from_v = { {6, 'v'}, {5, 'b'}, {4, 'g'}, {3, 'y',}, {2, 'o',}, {1, 'r'} };
-
-
 int main() {
     std::ifstream infile("day02-input.txt");
     std::string program;
@@ -21,30 +13,55 @@ int main() {
         ++(waypoint_counter[program[i]]);
     }
 
-    char curr_waypoint = 'r';
     uint64_t distance = 0;
-    const std::map<int, char, std::greater<int>>* p;
-    while(
-        waypoint_counter['r'] > 0 || waypoint_counter['o'] > 0 || waypoint_counter['y'] > 0 ||
-        waypoint_counter['g'] > 0 || waypoint_counter['b'] > 0 || waypoint_counter['n'] > 0
-    ) {
+    char curr_waypoint = 'r';
+    if(waypoint_counter['r'] > 0) { 
+        distance += waypoint_counter['r'] * 6; 
+    }
+    if(waypoint_counter['v'] > 0) { 
+        distance += 5 + ((waypoint_counter['v']-1) * 6); 
+        curr_waypoint = 'v';
+    }
+    if(waypoint_counter['b'] > 0) { 
+        int offset;
         switch(curr_waypoint) {
-            case 'r': p = &from_r; break;
-            case 'o': p = &from_o; break;
-            case 'y': p = &from_y; break;
-            case 'g': p = &from_g; break;
-            case 'b': p = &from_b; break;
-            case 'v': p = &from_v; break;
+            case 'r': offset = 4; break;
+            case 'v': offset = 5; break;
         }
-
-        for(auto const& [val, instruction] : *p) {
-            if(waypoint_counter[instruction] > 0) {
-                distance += val;
-                --(waypoint_counter[instruction]);
-                curr_waypoint = instruction;
-                break;
-            }
-        }        
+        distance += offset + ((waypoint_counter['b']-1) * 6); 
+        curr_waypoint = 'b';
+    }
+    if(waypoint_counter['g'] > 0) { 
+        int offset;
+        switch(curr_waypoint) {
+            case 'r': offset = 3; break;
+            case 'v': offset = 4; break;
+            case 'b': offset = 5; break;
+        }
+        distance += offset + ((waypoint_counter['g']-1) * 6); 
+        curr_waypoint = 'g';
+    }
+    if(waypoint_counter['y'] > 0) { 
+        int offset;
+        switch(curr_waypoint) {
+            case 'r': offset = 2; break;
+            case 'v': offset = 3; break;
+            case 'b': offset = 4; break;
+            case 'g': offset = 5; break;
+        }
+        distance += offset + ((waypoint_counter['y']-1) * 6); 
+        curr_waypoint = 'y';
+    }
+    if(waypoint_counter['o'] > 0) { 
+        int offset;
+        switch(curr_waypoint) {
+            case 'r': offset = 1; break;
+            case 'v': offset = 2; break;
+            case 'b': offset = 3; break;
+            case 'g': offset = 4; break;
+            case 'y': offset = 5; break;
+        }
+        distance += offset + ((waypoint_counter['o']-1) * 6); 
     }
     
     std::cout << "Distance:"<<distance << '\n';
