@@ -93,9 +93,7 @@ int main() {
     std::unordered_map< std::string, std::vector<std::string> > buttons_graph = {};
     // it's a clique alright
     for(std::string& b : buttons) { 
-        std::vector<std::string> neighbors = buttons;
-        neighbors.push_back(b);
-        buttons_graph[b] = neighbors;
+        buttons_graph[b] = buttons;
     }
 
     uint64_t counter = 0;
