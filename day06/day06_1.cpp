@@ -81,13 +81,6 @@ int main() {
     }    
 
     std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
-    // std::cout << "adjacency matrix:\n";
-    // for(int i=0; i<MAX; ++i) {
-    //     std::cout << i << ": ";
-    //     for(int j=0; j<MAX-1; ++j) {
-    //         std::cout << grid[i][j] << ',';
-    //     }std::cout << grid[i][MAX-1] << '\n';
-    // }
 
     int64_t curr_min = INT64_MAX;
     int center_node = 0;
@@ -99,20 +92,11 @@ int main() {
                 sum += distances[n][i];
             }
         }
-        std::cout << "node:"<<n << " sum:"<<sum << '\n';
         if(sum < curr_min) {
             curr_min = sum;
             center_node = n;
         }
     }
-
-    // std::cout << "distance matrix:\n";
-    // for(int i=0; i<MAX; ++i) {
-    //     std::cout << i << ": ";
-    //     for(int j=0; j<MAX-1; ++j) {
-    //         std::cout << distances[i][j] << ',';
-    //     }std::cout << distances[i][MAX-1] << '\n';
-    // }
 
     std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
     for(int i=0; i<MAX; ++i) { delete[] grid[i]; }
