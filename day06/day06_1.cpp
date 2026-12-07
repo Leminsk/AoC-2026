@@ -99,8 +99,12 @@ int main() {
     }
 
     std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
-    for(int i=0; i<MAX; ++i) { delete[] grid[i]; }
+    for(int i=0; i<MAX; ++i) { 
+        delete[] grid[i]; 
+        delete[] distances[i];
+    }
     delete[] grid;
+    delete[] distances;
     
     std::cout << "time:"<< std::chrono::duration_cast<std::chrono::microseconds>(end - begin).count() << "[us]\n";
 
